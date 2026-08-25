@@ -446,7 +446,7 @@ pub enum SceneTextVerticalAlign {
 /// their segment's style. A wrapped line that splits mid-segment keeps
 /// per-slice styling exact; only the WRAP POSITION itself is computed
 /// with node-level metrics (documented v1 approximation).
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct SceneTextRun {
     /// Inclusive start byte offset into the node's flat `text`.
     pub start: usize,
@@ -454,6 +454,8 @@ pub struct SceneTextRun {
     pub end: usize,
     /// Per-run font size in doc-px. `0.0` = inherit the node's.
     pub font_size: f32,
+    /// Per-run family. Empty = inherit the node's.
+    pub font_family: String,
     /// Per-run CSS-style weight (100-900). `0` = inherit the node's.
     pub font_weight: u16,
     /// Per-run fill colour. `None` = inherit the node's resolved fill.

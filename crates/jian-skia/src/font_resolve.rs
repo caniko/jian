@@ -11,9 +11,10 @@ use std::{
 };
 
 use skia_safe::{
+    font_arguments::{variation_position::Coordinate, VariationPosition},
     font_style::{Slant, Weight, Width},
     utils::OrderedFontMgr,
-    Font, FontMgr, FontStyle, Typeface,
+    Font, FontArguments, FontHinting, FontMgr, FontStyle, FourByteTag, Typeface,
 };
 
 /// Native paint uses a stroke fill to synthesize bold when the
@@ -223,6 +224,9 @@ impl FontResolver {
             let mut width = 0.0_f32;
             for segment in self.segment_text(text, family, weight, italic) {
                 let mut font = Font::new(&segment.typeface, font_size);
+                font.set_hinting(FontHinting::None)
+                    .set_subpixel(true)
+                    .set_linear_metrics(true);
                 if segment.synthetic_italic {
                     font.set_skew_x(SYNTHETIC_ITALIC_SKEW);
                 }
@@ -304,8 +308,29 @@ fn family_typeface_covering(
         .filter(|typeface| covers(typeface, c))
 }
 
-fn resolved(typeface: Typeface, weight: u16, italic: bool) -> ResolvedTypeface {
-    let synthetic_bold = weight >= BOLD_WEIGHT_MIN && !typeface.is_bold();
+fn resolved(mut typeface: Typeface, weight: u16, italic: bool) -> ResolvedTypeface {
+    let weight_tag = FourByteTag::from_chars('w', 'g', 'h', 't');
+    let variable_weight = typeface
+        .variation_design_parameters()
+        .and_then(|axes| axes.into_iter().find(|axis| axis.tag == weight_tag))
+        .and_then(|axis| {
+            let coordinates = [Coordinate {
+                axis: weight_tag,
+                value: f32::from(weight).clamp(axis.min, axis.max),
+            }];
+            let arguments = FontArguments::new().set_variation_design_position(VariationPosition {
+                coordinates: &coordinates,
+            });
+            typeface.clone_with_arguments(&arguments)
+        });
+    if let Some(variable_weight) = variable_weight {
+        typeface = variable_weight;
+    }
+    let synthetic_bold = weight >= BOLD_WEIGHT_MIN
+        && typeface
+            .variation_design_parameters()
+            .is_none_or(|axes| !axes.iter().any(|axis| axis.tag == weight_tag))
+        && !typeface.is_bold();
     let synthetic_italic = italic && !typeface.is_italic();
     ResolvedTypeface {
         typeface,

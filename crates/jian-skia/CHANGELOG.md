@@ -31,3 +31,7 @@ additions targeted at the workspace's `0.0.1` development release.
 - `push_clip` / `push_transform` / `push_layer` are no-ops pending a
   trait revision; `DrawOp::Image` paints a grey placeholder pending
   the image cache that lands with the network-aware host.
+
+### Fixed
+
+- Apply requested variable-font weights and expose unhinted native text metrics.

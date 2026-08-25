@@ -394,6 +394,19 @@ pub trait Painter {
         let _ = family;
         self.measure_text_styled(text, font_size, weight, italic)
     }
+
+    /// Distance from a line box's top to its text baseline. Backends with
+    /// font metrics override this; the fallback preserves the legacy painter.
+    fn text_baseline_offset(
+        &mut self,
+        font_size: f32,
+        _line_height: f32,
+        _family: &str,
+        _weight: u16,
+        _italic: bool,
+    ) -> f32 {
+        font_size
+    }
 }
 
 #[cfg(test)]
