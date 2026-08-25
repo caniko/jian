@@ -152,3 +152,7 @@ additions targeted at the workspace's `0.0.1` development release.
   update microbenchmark (10 / 100 / 1000 subscribers). Integration
   suite `tests/capability_enforcement.rs` (10 tests) and
   `tests/gesture_tap_counter.rs`. 399 lib tests pass.
+
+### Fixed
+
+- Allow fill-sized leaf nodes to shrink below their intrinsic content size.

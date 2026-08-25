@@ -157,6 +157,14 @@ pub fn node_to_style(n: &jian_ops_schema::node::PenNode) -> Style {
         },
         _ => {
             let (w, h) = leaf_size(n);
+            let fill_w = matches!(
+                w,
+                Some(SizingBehavior::Keyword(SizingKeyword::FillContainer))
+            );
+            let fill_h = matches!(
+                h,
+                Some(SizingBehavior::Keyword(SizingKeyword::FillContainer))
+            );
             // A fixed (Number) leaf must not be flex-shrunk below its size:
             // TS sums fixed sizes and shares only the remainder among
             // fill_container, whereas taffy's default `flex_shrink = 1`
@@ -170,6 +178,10 @@ pub fn node_to_style(n: &jian_ops_schema::node::PenNode) -> Style {
                 size: Size {
                     width: resolve_sizing(w),
                     height: resolve_sizing(h),
+                },
+                min_size: Size {
+                    width: if fill_w { length(0.0_f32) } else { auto() },
+                    height: if fill_h { length(0.0_f32) } else { auto() },
                 },
                 flex_shrink: if fixed { 0.0 } else { 1.0 },
                 ..Default::default()
