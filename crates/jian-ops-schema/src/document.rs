@@ -66,6 +66,10 @@ pub struct PenDocument {
     /// Code-to-design conversion ledger.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub conversion: Option<crate::conversion::ConversionSpec>,
+
+    /// Named runtime entrypoints mapped to durable node runtime ids.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub runtime_entrypoints: Option<BTreeMap<String, String>>,
 }
 
 #[cfg(test)]
@@ -114,5 +118,16 @@ mod tests {
         assert!(d.state.is_some());
         assert!(d.lifecycle.is_some());
         assert_eq!(d.format_version.as_deref(), Some("1.0"));
+    }
+
+    #[test]
+    fn runtime_entrypoints_roundtrip() {
+        let input = r#"{"version":"1.0.0","children":[],"runtimeEntrypoints":{"app":"app.root"}}"#;
+        let document: PenDocument = serde_json::from_str(input).unwrap();
+        assert_eq!(
+            document.runtime_entrypoints.as_ref().unwrap()["app"],
+            "app.root"
+        );
+        assert_eq!(serde_json::to_string(&document).unwrap(), input);
     }
 }

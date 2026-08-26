@@ -32,7 +32,15 @@ pub struct PenNodeBase {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub runtime_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub role: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub accessibility_label: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tab_index: Option<i32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub visual_states: Option<BTreeMap<String, String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub explain: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -87,5 +95,17 @@ mod tests {
             Some(NumberOrExpression::Expression(ref s)) => assert_eq!(s, "$alpha-muted"),
             _ => panic!(),
         }
+    }
+
+    #[test]
+    fn runtime_ui_metadata_roundtrip() {
+        let json = r#"{"id":"play","name":"Play button","runtimeId":"main.play","role":"button","accessibilityLabel":"Play","tabIndex":1,"visualStates":{"default":"main.play.default","hover":"main.play.hover"}}"#;
+        let base: PenNodeBase = serde_json::from_str(json).unwrap();
+        assert_eq!(base.runtime_id.as_deref(), Some("main.play"));
+        assert_eq!(
+            base.visual_states.as_ref().unwrap()["hover"],
+            "main.play.hover"
+        );
+        assert_eq!(serde_json::to_string(&base).unwrap(), json);
     }
 }

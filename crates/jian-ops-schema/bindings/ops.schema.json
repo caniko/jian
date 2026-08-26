@@ -138,6 +138,16 @@
           "type": "null"
         }
       ]
+    },
+    "runtimeEntrypoints": {
+      "description": "Named runtime entrypoints mapped to durable node runtime ids.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
     }
   },
   "definitions": {
@@ -384,11 +394,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -686,11 +724,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -988,11 +1054,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -1357,11 +1451,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -1569,11 +1691,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -1809,11 +1959,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -2063,11 +2241,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -2373,11 +2579,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -2648,11 +2882,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -2941,11 +3203,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -3169,11 +3459,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -3453,11 +3771,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -3723,11 +4069,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -3980,11 +4354,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -4243,11 +4645,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -4521,11 +4951,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -4784,11 +5242,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -5083,11 +5569,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -5353,11 +5867,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -5627,11 +6169,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
@@ -5826,11 +6396,39 @@
                 "null"
               ]
             },
+            "runtimeId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "role": {
               "type": [
                 "string",
                 "null"
               ]
+            },
+            "accessibilityLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tabIndex": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            },
+            "visualStates": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "additionalProperties": {
+                "type": "string"
+              }
             },
             "explain": {
               "type": [
